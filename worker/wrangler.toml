@@ -1,0 +1,24 @@
+name = "nuyuflow-api"
+main = "src/index.js"
+compatibility_date = "2024-11-01"
+
+# The API lives on the app's own address, behind the same Cloudflare Access login as the dashboard.
+workers_dev = false
+routes = [
+  { pattern = "stats.nuyuclinics.co.uk/api/*", zone_name = "nuyuclinics.co.uk" }
+]
+
+# D1 database. Create it with:  wrangler d1 create nuyuflow   and paste the database_id here.
+[[d1_databases]]
+binding = "DB"
+database_name = "nuyuflow"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+
+# Non-secret settings. Secrets (tokens, keys) are set with `wrangler secret put` (see README).
+[vars]
+ALLOWED_ORIGIN = "https://stats.nuyuclinics.co.uk"
+ACCESS_TEAM_DOMAIN = "https://thebigprintco.cloudflareaccess.com"   # Cloudflare Access team (login) domain; use NUYU's own if the zone is in another account
+ADMIN_EMAILS = "james@thebigprint.co.uk"                           # always admin, whatever the users table says
+GOOGLE_ADS_CUSTOMER_IDS = "REPLACE_WITH_NUYU_GOOGLE_ADS_ID"           # e.g. "123-456-7890"
+GOOGLE_ADS_LOGIN_CUSTOMER_ID = ""                                  # manager (MCC) account ID, if NUYU's account sits under one
+# ACCESS_AUD, Google Ads, Meta and GA4 keys are secrets: see README.

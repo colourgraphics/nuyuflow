@@ -1,0 +1,107 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* PrintFlow colours. Every page uses these variables, so light/dark switches everything at once. */
+:root, :root[data-theme='light'] {
+  color-scheme: light;
+  --pf-bg: #eef0f3; --pf-card: #ffffff; --pf-raise: #fafbfc; --pf-head: #f8f9fb; --pf-line: #e8eaee; --pf-field: #d9dce2;
+  --pf-ink: #1d2433; --pf-mute: #6b7280; --pf-soft: #9aa1ad; --pf-avatar-ink: #3b4252;
+  --pf-blue: #2f5bff; --pf-blue-soft: #eef2ff;
+  --pf-red: #d92d20; --pf-red-soft: #fdecea; --pf-orange: #e26b0a; --pf-orange-soft: #fff1e6;
+  --pf-green: #12895a; --pf-green-soft: #e8f6ef; --pf-violet: #6d3fd9; --pf-violet-soft: #f1ecff;
+  --pf-amber: #b7791f; --pf-amber-soft: #fdf5e3; --pf-teal: #0e8a8a; --pf-teal-soft: #e5f6f6;
+  --pf-grey: #5f6673; --pf-grey-soft: #f1f2f4;
+  --pf-shadow: 0 1px 2px rgba(16, 24, 40, .04);
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --pf-bg: #0b0d12; --pf-card: #14171e; --pf-raise: #191d26; --pf-head: #1a1e27; --pf-line: #262b36; --pf-field: #343a47;
+  --pf-ink: #e9ecf2; --pf-mute: #9aa2b1; --pf-soft: #6f7787; --pf-avatar-ink: #e9ecf2;
+  --pf-blue: #6b8cff; --pf-blue-soft: #1c2546;
+  --pf-red: #ff6b5e; --pf-red-soft: #3a1714; --pf-orange: #ff9a45; --pf-orange-soft: #3a2412;
+  --pf-green: #3ecf8e; --pf-green-soft: #12301f; --pf-violet: #a88bff; --pf-violet-soft: #26203f;
+  --pf-amber: #f1c15b; --pf-amber-soft: #352a12; --pf-teal: #4fd1d1; --pf-teal-soft: #11302f;
+  --pf-grey: #aab1bf; --pf-grey-soft: #232833;
+  --pf-shadow: 0 1px 2px rgba(0, 0, 0, .3);
+}
+
+html, body { margin: 0; background: var(--pf-bg); color: var(--pf-ink); font-family: Inter, system-ui, -apple-system, sans-serif; }
+* { box-sizing: border-box; }
+a { color: var(--pf-blue); }
+input, select, textarea, button { font-family: inherit; }
+
+/* Shared building blocks */
+.pf-page { min-height: calc(100vh - 58px); background: var(--pf-bg); color: var(--pf-ink); padding: 20px clamp(12px, 2vw, 32px) 48px; }
+.pf-wrap { max-width: 1280px; margin: 0 auto; }
+.pf-h1 { margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -.01em; }
+.pf-sub { color: var(--pf-mute); margin: 4px 0 18px; font-size: 14px; }
+.pf-card { background: var(--pf-card); border: 1px solid var(--pf-line); border-radius: 14px; padding: 16px; box-shadow: var(--pf-shadow); }
+.pf-label { color: var(--pf-mute); font-size: 12px; font-weight: 500; }
+.pf-input { font: inherit; font-size: 14px; color: var(--pf-ink); background: var(--pf-card); border: 1px solid var(--pf-field); border-radius: 10px; padding: 7px 10px; }
+.pf-input:disabled { opacity: .6; }
+.pf-btn { font: inherit; font-size: 14px; font-weight: 600; padding: 7px 14px; border-radius: 10px; border: 1px solid var(--pf-field); background: var(--pf-card); color: var(--pf-ink); cursor: pointer; }
+.pf-btn:disabled { opacity: .55; cursor: default; }
+.pf-btn.primary { background: var(--pf-blue); border-color: var(--pf-blue); color: #fff; }
+.pf-btn.danger { background: var(--pf-red); border-color: var(--pf-red); color: #fff; }
+.pf-btn.small { font-size: 13px; padding: 5px 10px; }
+.pf-pill { display: inline-block; padding: 3px 9px; border-radius: 8px; font-size: 13px; font-weight: 500; color: var(--t, var(--pf-grey)); background: var(--s, var(--pf-grey-soft)); white-space: nowrap; }
+.pf-pill.strong { font-weight: 600; }
+.t-red { --t: var(--pf-red); --s: var(--pf-red-soft); } .t-orange { --t: var(--pf-orange); --s: var(--pf-orange-soft); }
+.t-green { --t: var(--pf-green); --s: var(--pf-green-soft); } .t-violet { --t: var(--pf-violet); --s: var(--pf-violet-soft); }
+.t-blue { --t: var(--pf-blue); --s: var(--pf-blue-soft); } .t-amber { --t: var(--pf-amber); --s: var(--pf-amber-soft); }
+.t-teal { --t: var(--pf-teal); --s: var(--pf-teal-soft); } .t-grey { --t: var(--pf-grey); --s: var(--pf-grey-soft); }
+
+.pf-table-wrap { border: 1px solid var(--pf-line); border-radius: 12px; overflow: auto; }
+.pf-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.pf-table th { text-align: left; font-weight: 500; font-size: 12.5px; color: var(--pf-mute); background: var(--pf-head); padding: 10px 12px; border-bottom: 1px solid var(--pf-line); white-space: nowrap; }
+.pf-table td { padding: 10px 12px; border-bottom: 1px solid var(--pf-line); vertical-align: middle; }
+.pf-table tr:last-child td { border-bottom: none; }
+.pf-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+.pf-table tr.ok td { background: var(--pf-green-soft); }
+.pf-table tr.bad td { background: var(--pf-red-soft); }
+
+.pf-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.pf-seg { font: inherit; font-size: 14px; font-weight: 500; padding: 7px 12px; border-radius: 10px; border: 1px solid var(--pf-field); background: var(--pf-card); color: var(--pf-mute); cursor: pointer; }
+.pf-seg.on { color: var(--pf-blue); background: var(--pf-blue-soft); border-color: transparent; font-weight: 600; }
+.pf-note { padding: 10px 12px; border-radius: 10px; font-size: 14px; }
+.pf-err { color: var(--pf-red); }
+
+/* Top bar */
+.pf-nav { height: 58px; display: flex; align-items: center; gap: 6px; padding: 0 clamp(12px, 2vw, 32px); background: var(--pf-card); border-bottom: 1px solid var(--pf-line); font-size: 14px; }
+.pf-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; margin-right: 22px; color: var(--pf-ink); text-decoration: none; }
+.pf-brand img { height: 26px; width: auto; display: block; }
+.pf-logo { width: 30px; height: 30px; border-radius: 9px; background: var(--pf-blue); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 15px; }
+.pf-navlink { color: var(--pf-mute); text-decoration: none; font-weight: 500; padding: 7px 12px; border-radius: 9px; }
+.pf-navlink.on { color: var(--pf-blue); background: var(--pf-blue-soft); font-weight: 600; }
+.pf-navright { margin-left: auto; display: flex; align-items: center; gap: 12px; color: var(--pf-mute); }
+.pf-navright a { color: var(--pf-mute); }
+
+/* Light/dark switch */
+.pf-theme { display: inline-flex; align-items: center; gap: 2px; padding: 3px; border-radius: 10px; background: var(--pf-head); border: 1px solid var(--pf-line); }
+.pf-theme button { all: unset; cursor: pointer; display: grid; place-items: center; width: 28px; height: 26px; border-radius: 7px; color: var(--pf-mute); }
+.pf-theme button.on { background: var(--pf-card); color: var(--pf-ink); box-shadow: var(--pf-shadow); }
+.pf-theme svg { width: 16px; height: 16px; }
+
+/* Burger menu (hidden on wide screens) */
+.pf-nav { position: relative; z-index: 20; }
+.pf-navlinks { display: flex; align-items: center; gap: 6px; }
+.pf-navcurrent, .pf-burger { display: none; }
+.pf-burger { all: unset; display: none; cursor: pointer; width: 40px; height: 40px; border-radius: 10px; place-items: center; color: var(--pf-ink); border: 1px solid var(--pf-line); background: var(--pf-head); box-sizing: border-box; }
+.pf-burger svg { width: 22px; height: 22px; }
+.pf-menu-backdrop { position: fixed; inset: 58px 0 0 0; background: rgba(0, 0, 0, .25); }
+.pf-menu { position: absolute; top: 58px; left: 0; right: 0; background: var(--pf-card); border-bottom: 1px solid var(--pf-line); box-shadow: 0 12px 24px rgba(0, 0, 0, .12); padding: 8px 12px 14px; display: flex; flex-direction: column; gap: 2px; }
+.pf-menulink { display: block; padding: 12px 12px; border-radius: 10px; color: var(--pf-ink); text-decoration: none; font-weight: 500; font-size: 16px; }
+.pf-menulink.on { color: var(--pf-blue); background: var(--pf-blue-soft); font-weight: 600; }
+.pf-menufoot { display: flex; align-items: center; gap: 12px; padding: 12px 12px 2px; margin-top: 6px; border-top: 1px solid var(--pf-line); color: var(--pf-mute); font-size: 14px; }
+.pf-menufoot a { margin-left: auto; color: var(--pf-mute); }
+.pf-menuuser { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+@media (max-width: 760px) {
+  .pf-nav { padding: 0 12px; gap: 10px; }
+  .pf-navlinks, .pf-navright { display: none; }
+  .pf-brand { margin-right: 0; }
+  .pf-brand img { height: 22px; }
+  .pf-navcurrent { display: block; flex: 1; text-align: right; font-weight: 600; color: var(--pf-ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pf-burger { display: grid; flex: none; }
+  .pf-page { padding: 14px 12px 40px; }
+  .pf-h1 { font-size: 22px; }
+}

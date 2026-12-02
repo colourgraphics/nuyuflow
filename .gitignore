@@ -1,0 +1,18 @@
+# Installed packages and build output (recreated with npm install / npm run build)
+node_modules/
+dist/
+
+# Cloudflare local state
+.wrangler/
+.dev.vars
+
+# Local settings, secrets and keys: never commit these
+.env
+.env.*
+*.pem
+*-key.json
+*service-account*.json
+
+# Backups and Mac clutter
+*.bak
+.DS_Store
