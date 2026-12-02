@@ -12,7 +12,7 @@ routes = [
 [[d1_databases]]
 binding = "DB"
 database_name = "nuyuflow"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_id = "d5a6e39c-dbce-4cc5-91c9-69509bd881ff"
 
 # Non-secret settings. Secrets (tokens, keys) are set with `wrangler secret put` (see README).
 [vars]
