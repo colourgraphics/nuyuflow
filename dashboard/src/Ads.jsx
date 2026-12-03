@@ -128,7 +128,7 @@ export default function Ads({ kind, from, to, fresha }) {
 
       <Section title={kind === 'google' ? 'Conversion actions' : 'Everything Meta reported'}
         note={kind === 'google'
-          ? `Every conversion action that recorded something, and how StatsFlow counts it. "All" includes secondary conversions; "Primary" is what Google bids on. Platform value (the notional £30 / £10 values): ${gbp(platformValue)}.`
+          ? `Every conversion action that recorded something, and how NU-Stats counts it. "All" includes secondary conversions; "Primary" is what Google bids on. Platform value (the notional £30 / £10 values): ${gbp(platformValue)}.`
           : `Every action type Meta reported for these campaigns. Ticked ones feed the figures above; the rest overlap with them or are engagement. Meta's own booking value: ${gbp(platformValue)}.`}>
         <div className="pf-table-wrap" style={{ maxHeight: 380 }}>
           <table className="pf-table">

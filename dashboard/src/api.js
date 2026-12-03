@@ -18,7 +18,7 @@ async function call(path, init = {}, params) {
   try {
     res = await fetch(url, { ...init, headers, credentials: SAME_ORIGIN ? 'same-origin' : 'omit', redirect: 'manual' });
   } catch (e) {
-    throw new ApiError(0, { error: 'network', message: 'Could not reach NUYU StatsFlow. Check your connection, or reload to sign in again.' });
+    throw new ApiError(0, { error: 'network', message: 'Could not reach the NUYU Dashboard. Check your connection, or reload to sign in again.' });
   }
   // Access redirects to its login page when the session has expired.
   if (res.type === 'opaqueredirect' || res.status === 0) throw new ApiError(401, { error: 'signed-out', message: 'Your sign-in has expired. Reload the page to sign in again.' });

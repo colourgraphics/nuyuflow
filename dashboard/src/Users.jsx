@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { get, post, del } from './api.js';
 import { useSession } from './session.js';
 
-const PAGE_NAMES = [['stats', 'Ads & website'], ['sales', 'Fresha sales'], ['leads', 'Meta leads (names & contact details)']];
+const PAGE_NAMES = [['stats', 'NU-Stats: ads & website'], ['sales', 'NU-Stats: Fresha sales'], ['leads', 'NU-Leads (names & contact details)']];
 const card = { background: 'var(--pf-card)', border: '1px solid var(--pf-line)', borderRadius: 14, padding: 16, boxShadow: 'var(--pf-shadow)' };
 const label = { color: 'var(--pf-mute)', fontSize: 12, fontWeight: 500 };
 const field = { font: 'inherit', fontSize: 14, color: 'var(--pf-ink)', background: 'var(--pf-card)', border: '1px solid var(--pf-field)', borderRadius: 10, padding: '7px 10px' };
@@ -70,7 +70,7 @@ export default function Users() {
       <div className="pf-wrap">
         <h1 className="pf-h1">Users</h1>
         <div className="pf-sub">
-          Who can use NUYU StatsFlow and what they can see. People sign in with their email address (a code is emailed to them).
+          Who can use the NUYU Dashboard and what they can see. People sign in with their email address (a code is emailed to them).
         </div>
 
         <div style={{ ...card, marginBottom: 16 }}>

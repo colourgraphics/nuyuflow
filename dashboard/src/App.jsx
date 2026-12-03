@@ -8,17 +8,16 @@ import { gbp, gbp2, num, per, roas, iso, shortDate, longDate, Kpi, Section, Note
 import Ads from './Ads.jsx';
 import Ga4 from './Ga4.jsx';
 import Fresha from './Fresha.jsx';
-import Leads from './Leads.jsx';
 
-// NUYU StatsFlow. Spend and results come live from Google Ads and Meta; revenue comes from uploaded Fresha sales.
+// NU-Stats. Spend and results come live from Google Ads and Meta; revenue comes from uploaded Fresha sales.
 // "Platform" figures are what Google and Meta count. "Real" figures are Fresha sales tagged to an ad (see the Fresha tab).
 const BURN_MIN = 50; // £ spent in the last 7 days with no leads, clicks to book or bookings before a campaign is flagged
 const AWARENESS = /engagement|awareness|traffic|reach|video/i;
-const PRESETS = [['7d', 'Last 7 days'], ['30d', 'Last 30 days'], ['90d', 'Last 90 days'], ['12m', 'Last 12 months'], ['ytd', 'This year']];
-const TABS = [['overview', 'Overview', 'stats'], ['google', 'Google Ads', 'stats'], ['meta', 'Facebook & Instagram', 'stats'], ['leads', 'Meta leads', 'leads'], ['ga4', 'Website (GA4)', 'stats'], ['fresha', 'Fresha sales', 'sales']];
+export const PRESETS = [['7d', 'Last 7 days'], ['30d', 'Last 30 days'], ['90d', 'Last 90 days'], ['12m', 'Last 12 months'], ['ytd', 'This year']];
+const TABS = [['overview', 'Overview', 'stats'], ['google', 'Google Ads', 'stats'], ['meta', 'Facebook & Instagram', 'stats'], ['ga4', 'Website (GA4)', 'stats'], ['fresha', 'Fresha sales', 'sales']];
 const SRC = { google: ['Google Ads', 'blue'], meta: ['Facebook & Instagram', 'violet'], ads: ['Ads (not split)', 'teal'], none: ['No ad (organic, referral, walk-in…)', 'grey'] };
 
-function presetRange(key) {
+export function presetRange(key) {
   const to = new Date();
   const from = new Date();
   if (key === '7d') from.setDate(to.getDate() - 7);
@@ -273,7 +272,7 @@ export default function App() {
       <div className="pf-wrap">
         <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap' }}>
           <div>
-            <h1 className="pf-h1">StatsFlow</h1>
+            <h1 className="pf-h1">NU-Stats</h1>
             <div className="pf-sub">NUYU Laser &amp; Aesthetics · ads from Google and Meta, sales from Fresha</div>
             <div className="pf-tabs" style={{ marginBottom: 18 }}>
               {tabs.map(([k, label]) => <button key={k} className={'pf-seg' + (tab === k ? ' on' : '')} onClick={() => pick(k)}>{label}</button>)}
@@ -292,7 +291,6 @@ export default function App() {
         {['overview', 'google', 'meta'].includes(tab) && <Targets onChange={() => setTargetsV((v) => v + 1)} />}
         {tab === 'overview' && <Overview g={g} m={m} f={f} range={range} burners={burners} />}
         {(tab === 'google' || tab === 'meta') && <Ads kind={tab} from={range.from} to={range.to} fresha={f} />}
-        {tab === 'leads' && <Leads from={range.from} to={range.to} />}
         {tab === 'ga4' && <Ga4 from={range.from} to={range.to} />}
         {tab === 'fresha' && <Fresha from={range.from} to={range.to} summary={f} reload={loadFresha} />}
       </div>

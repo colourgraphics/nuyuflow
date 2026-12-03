@@ -2,22 +2,26 @@ import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App.jsx';
 import Users from './Users.jsx';
+import LeadsApp from './LeadsApp.jsx';
 import { get } from './api.js';
 import { SessionContext, can } from './session.js';
 import { ThemeProvider, ThemeSwitch } from './theme.jsx';
 import Logo from './Logo.jsx';
 
-// NUYU StatsFlow: #stats (and #stats-google, -meta, -leads, -ga4, -fresha) and #users (admins). Shell copied from PrintFlow.
+// NUYU Dashboard: NU-Stats #stats (and #stats-google, -meta, -ga4, -fresha), NU-Leads #leads (-meta), and #users (admins).
+// Shell copied from PrintFlow.
 const LOGOUT = '/cdn-cgi/access/logout';
 const Brand = ({ size = 18 }) => (
   <span style={{ display: 'inline-flex', alignItems: 'center', gap: 10 }}>
     <Logo height={Math.round(size * 1.6)} />
-    <span style={{ fontWeight: 500, fontSize: size, color: 'var(--pf-mute)', borderLeft: '1px solid var(--pf-line, #ddd)', paddingLeft: 10 }}>StatsFlow</span>
+    <span style={{ fontWeight: 500, fontSize: size, color: 'var(--pf-mute)', borderLeft: '1px solid var(--pf-line, #ddd)', paddingLeft: 10 }}>Dashboard</span>
   </span>
 );
 
 function Nav({ route, me }) {
-  const items = [['#stats', 'StatsFlow']];
+  const items = [];
+  if (['stats', 'sales'].some((p) => can(me, p))) items.push(['#stats', 'NU-Stats']);
+  if (can(me, 'leads')) items.push(['#leads', 'NU-Leads']);
   if (me.isAdmin) items.push(['#users', 'Users']);
   return (
     <nav className="pf-nav">
@@ -62,22 +66,25 @@ function Root() {
   if (problem) {
     if (problem.status === 403) return (
       <Message title="No access yet">
-        You're signed in as <b>{problem.email || 'this account'}</b>, but it hasn't been given access to NUYU StatsFlow. Ask James to add you.
+        You're signed in as <b>{problem.email || 'this account'}</b>, but it hasn't been given access to the NUYU Dashboard. Ask James to add you.
         <div style={{ marginTop: 14 }}><a href={LOGOUT}>Sign in as someone else</a></div>
       </Message>
     );
-    return <Message title="Can't load StatsFlow">{problem.message} <div style={{ marginTop: 14 }}><a href="" onClick={() => window.location.reload()}>Reload</a></div></Message>;
+    return <Message title="Can't load the dashboard">{problem.message} <div style={{ marginTop: 14 }}><a href="" onClick={() => window.location.reload()}>Reload</a></div></Message>;
   }
   if (!me) return <Message title="Signing in…">One moment.</Message>;
   if (!me.isAdmin && !['stats', 'sales', 'leads'].some((p) => can(me, p))) return (
     <Message title="Nothing switched on">Your account exists but can't see anything yet. Ask James to choose what you can see.
       <div style={{ marginTop: 14 }}><a href={LOGOUT}>Sign out</a></div></Message>
   );
-  const route = hash === '#users' && me.isAdmin ? '#users' : '#stats';
+  const hasStats = ['stats', 'sales'].some((p) => can(me, p));
+  const route = hash === '#users' && me.isAdmin ? '#users'
+    : hash.startsWith('#leads') && can(me, 'leads') ? '#leads'
+      : hasStats ? '#stats' : can(me, 'leads') ? '#leads' : '#users';
   return (
     <SessionContext.Provider value={me}>
       <Nav route={route} me={me} />
-      {route === '#users' ? <Users /> : <App />}
+      {route === '#users' ? <Users /> : route === '#leads' ? <LeadsApp /> : <App />}
     </SessionContext.Provider>
   );
 }
