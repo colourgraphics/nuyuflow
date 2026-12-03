@@ -5,10 +5,16 @@ import Users from './Users.jsx';
 import { get } from './api.js';
 import { SessionContext, can } from './session.js';
 import { ThemeProvider, ThemeSwitch } from './theme.jsx';
+import Logo from './Logo.jsx';
 
 // NUYU StatsFlow: #stats (and #stats-google, -meta, -leads, -ga4, -fresha) and #users (admins). Shell copied from PrintFlow.
 const LOGOUT = '/cdn-cgi/access/logout';
-const Brand = ({ size = 18 }) => <span style={{ fontWeight: 800, fontSize: size, letterSpacing: '.04em' }}>NUYU <span style={{ fontWeight: 500, color: 'var(--pf-mute)', letterSpacing: 0 }}>StatsFlow</span></span>;
+const Brand = ({ size = 18 }) => (
+  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 10 }}>
+    <Logo height={Math.round(size * 1.6)} />
+    <span style={{ fontWeight: 500, fontSize: size, color: 'var(--pf-mute)', borderLeft: '1px solid var(--pf-line, #ddd)', paddingLeft: 10 }}>StatsFlow</span>
+  </span>
+);
 
 function Nav({ route, me }) {
   const items = [['#stats', 'StatsFlow']];
