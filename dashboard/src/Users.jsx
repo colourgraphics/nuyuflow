@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { get, post, del } from './api.js';
 import { useSession } from './session.js';
 
-const PAGE_NAMES = [['stats', 'Ads & website'], ['sales', 'Fresha sales']];
+const PAGE_NAMES = [['stats', 'Ads & website'], ['sales', 'Fresha sales'], ['leads', 'Meta leads (names & contact details)']];
 const card = { background: 'var(--pf-card)', border: '1px solid var(--pf-line)', borderRadius: 14, padding: 16, boxShadow: 'var(--pf-shadow)' };
 const label = { color: 'var(--pf-mute)', fontSize: 12, fontWeight: 500 };
 const field = { font: 'inherit', fontSize: 14, color: 'var(--pf-ink)', background: 'var(--pf-card)', border: '1px solid var(--pf-field)', borderRadius: 10, padding: '7px 10px' };

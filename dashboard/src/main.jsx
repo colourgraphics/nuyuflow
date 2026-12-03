@@ -6,7 +6,7 @@ import { get } from './api.js';
 import { SessionContext, can } from './session.js';
 import { ThemeProvider, ThemeSwitch } from './theme.jsx';
 
-// NUYU StatsFlow: #stats (and #stats-google, -meta, -ga4, -fresha) and #users (admins). Shell copied from PrintFlow.
+// NUYU StatsFlow: #stats (and #stats-google, -meta, -leads, -ga4, -fresha) and #users (admins). Shell copied from PrintFlow.
 const LOGOUT = '/cdn-cgi/access/logout';
 const Brand = ({ size = 18 }) => <span style={{ fontWeight: 800, fontSize: size, letterSpacing: '.04em' }}>NUYU <span style={{ fontWeight: 500, color: 'var(--pf-mute)', letterSpacing: 0 }}>StatsFlow</span></span>;
 
@@ -63,7 +63,7 @@ function Root() {
     return <Message title="Can't load StatsFlow">{problem.message} <div style={{ marginTop: 14 }}><a href="" onClick={() => window.location.reload()}>Reload</a></div></Message>;
   }
   if (!me) return <Message title="Signing in…">One moment.</Message>;
-  if (!me.isAdmin && !can(me, 'stats') && !can(me, 'sales')) return (
+  if (!me.isAdmin && !['stats', 'sales', 'leads'].some((p) => can(me, p))) return (
     <Message title="Nothing switched on">Your account exists but can't see anything yet. Ask James to choose what you can see.
       <div style={{ marginTop: 14 }}><a href={LOGOUT}>Sign out</a></div></Message>
   );

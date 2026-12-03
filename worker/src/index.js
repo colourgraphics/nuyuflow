@@ -6,6 +6,7 @@
 //   /api/ads-costs          Google Ads spend and lead conversions (live, cached 10 min)
 //   /api/meta-costs         Facebook & Instagram spend and leads (live, cached 10 min)
 //   /api/ga4                website traffic and key events (live, cached 30 min)
+//   /api/meta-leads         Meta Instant Form leads, live, with follow-up status (see metaleads.js)
 //   /api/fresha/*           Fresha sales uploaded as CSV (see fresha.js)
 //
 // The ad and GA4 modules are PrintFlow's, adapted for leads. Nothing here writes to Google, Meta or Fresha.
@@ -14,6 +15,7 @@ import { authenticate, allowed, usersApi } from './auth.js';
 import { adsCosts } from './googleads.js';
 import { metaCosts } from './meta.js';
 import { ga4 } from './ga4.js';
+import { metaLeads, setLeadStatus } from './metaleads.js';
 import { importSales, listImports, deleteImport, summary, loadSettings, saveSettings } from './fresha.js';
 
 const STATS_DEFAULTS = { gpm: 60, okay: 3, good: 5, great: 8, cpl: 25, cpb: 60 };
@@ -67,6 +69,12 @@ export default {
       if (path === '/api/ads-costs') return live(env, () => adsCosts(env, url.searchParams));
       if (path === '/api/meta-costs') return live(env, () => metaCosts(env, url.searchParams));
       if (path === '/api/ga4') return live(env, () => ga4(env, url.searchParams));
+      if (path === '/api/meta-leads') return live(env, () => metaLeads(env, url.searchParams));
+      if (path === '/api/meta-leads/status') {
+        if (request.method !== 'POST') return json(env, { error: 'POST required' }, 405);
+        const r = await setLeadStatus(env, me, await body(request));
+        return json(env, r, r.error ? 400 : 200);
+      }
 
       if (path === '/api/fresha/summary') return json(env, await summary(env, url.searchParams));
       if (path === '/api/fresha/imports') return json(env, await listImports(env));

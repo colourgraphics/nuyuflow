@@ -4,14 +4,15 @@
 // GET /api/meta-costs?check=1                        -> which ad accounts the token can see (for setup)
 //
 // Secrets (wrangler secret put …):
-//   META_ACCESS_TOKEN     a System User token from Meta Business Settings with ads_read (doesn't expire)
+//   META_ACCESS_TOKEN     a System User token from Meta Business Settings with ads_read (doesn't expire); the Meta leads tab
+//                         also needs leads_retrieval and the Page permissions (see metaleads.js)
 //   META_AD_ACCOUNT_IDS   ad account ID(s), comma separated, with or without "act_", e.g. "123456789012345"
 // Var (optional): META_API_VERSION, default "v26.0".
 // Results are cached for 10 minutes. Spend is ex VAT and always returned in GBP (converted if the ad account bills in another currency).
 
 const CACHE_SECONDS = 600;
 const acct = (id) => 'act_' + String(id).replace(/^act_/, '').replace(/\D/g, '');
-const ids = (env) => String(env.META_AD_ACCOUNT_IDS || '').split(',').map((s) => s.trim()).filter(Boolean).map(acct);
+export const ids = (env) => String(env.META_AD_ACCOUNT_IDS || '').split(',').map((s) => s.trim()).filter(Boolean).map(acct);
 const isDate = (s) => /^\d{4}-\d{2}-\d{2}$/.test(s || '');
 const money = (n) => Math.round(Number(n || 0) * 100) / 100;
 
@@ -36,7 +37,7 @@ async function toGBP(env, currency) {
 
 export const metaConfigured = (env) => !!(env.META_ACCESS_TOKEN && env.META_AD_ACCOUNT_IDS);
 
-async function graph(env, path, params = {}) {
+export async function graph(env, path, params = {}) {
   const ver = env.META_API_VERSION || 'v26.0';
   let url = `https://graph.facebook.com/${ver}/${path}?` + new URLSearchParams(params);
   const out = [];

@@ -23,6 +23,9 @@ Nothing writes to Google, Meta or Fresha. All three connections are read only.
   (£50+ in 7 days with no results), new clients by source and by entry treatment, with value to date and payback.
 - **Google Ads / Facebook & Instagram**: per campaign spend, CPC, leads, calls, book clicks, bookings, cost per result
   coloured against your targets, and every conversion action (Google) or action type (Meta) with how it's counted.
+- **Meta leads**: every Instant Form lead from Facebook & Instagram, live from Meta (last 90 days): name, phone, email,
+  campaign and ad, form answers, a follow-up status the team sets (New, Contacted, Booked, No answer, Not interested),
+  time to first follow-up, and whether the lead has since become a Fresha client. Only users given *Meta leads* can see it.
 - **Website (GA4)**: visits, key events (enquiries, book and call clicks, Fresha bookings), channels, landing pages,
   AI chatbot referrals.
 - **Fresha sales**: upload exports, choose how sales are matched to ads, revenue by treatment group.
@@ -37,6 +40,22 @@ Nothing writes to Google, Meta or Fresha. All three connections are read only.
 Google actions with *GA4* in the name are listed but never added, so the imported GA4 purchase doesn't double count.
 Secondary conversions are included (`all_conversions`). The rules live in `bucket()` in `worker/src/googleads.js` and
 in `meta.js`.
+
+### Meta leads and privacy
+
+Lead names, emails, phone numbers and answers are fetched from Meta each time the tab opens and go straight to the
+page. They are never cached or stored; D1 only keeps each lead's ID and follow-up status. The Fresha match compares a
+one-way code of the lead's email with the Fresha upload, so it only works if the Fresha client column you chose was
+the client email.
+
+Reading leads needs more than the ads token. Using the same System User:
+
+1. In the NUYU Stats app, add the **Capture & manage ad leads with Marketing API** use case.
+2. Business Settings › System users › your system user › **Assign assets › Pages** › NUYU's Facebook Page (ads and
+   leads access).
+3. Business Settings › **Integrations › Leads access** › NUYU's Page: allow the system user and the NUYU Stats app.
+4. **Generate new token** › NUYU Stats › never expires › `ads_read`, `leads_retrieval`, `pages_show_list`,
+   `pages_read_engagement`, `pages_manage_ads` › then `npx wrangler secret put META_ACCESS_TOKEN` with the new token.
 
 ### Fresha sales and privacy
 

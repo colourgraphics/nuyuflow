@@ -17,7 +17,7 @@ const isDate = (s) => /^\d{4}-\d{2}-\d{2}$/.test(s || '');
 const money = (n) => Math.round(Number(n || 0) * 100) / 100;
 
 let ready = false;
-async function ensure(env) {
+export async function ensure(env) {
   if (ready) return;
   await env.DB.batch([
     env.DB.prepare(`CREATE TABLE IF NOT EXISTS sales (id TEXT PRIMARY KEY, sold_at TEXT, client_key TEXT, item TEXT, category TEXT,

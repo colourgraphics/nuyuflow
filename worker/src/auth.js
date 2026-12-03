@@ -7,7 +7,7 @@
 // Vars/secrets: ACCESS_TEAM_DOMAIN (e.g. https://thebigprintco.cloudflareaccess.com), ACCESS_AUD (Application
 // Audience tag), ADMIN_EMAILS (comma list, always admin). There is no shared API key: every request needs an Access login.
 
-export const PAGES = ['stats', 'sales']; // stats = ads, website and summary figures · sales = Fresha sales and revenue (and uploading them)
+export const PAGES = ['stats', 'sales', 'leads']; // stats = ads, website and summary figures · sales = Fresha sales and revenue (and uploading them) · leads = Meta leads with contact details
 
 // ---------- Access token check ----------
 const b64urlToBytes = (s) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((s.length + 3) % 4)), (c) => c.charCodeAt(0));
@@ -88,6 +88,8 @@ const RULES = [
   [/^\/api\/admin\//, { admin: true }],
   [/^\/api\/fresha\/(import|delete)$/, { pages: ['sales'], change: true }],
   [/^\/api\/fresha\//, { pages: ['sales', 'stats'] }],
+  [/^\/api\/meta-leads\/status$/, { pages: ['leads'] }], // anyone who sees leads can mark follow-up
+  [/^\/api\/meta-leads$/, { pages: ['leads'] }],
   [/^\/api\/stats\/settings$/, { pages: ['stats', 'sales'] }],
   [/^\/api\//, { pages: ['stats'] }], // ads-costs, meta-costs, ga4
 ]
